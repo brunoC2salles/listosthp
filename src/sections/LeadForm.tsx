@@ -7,16 +7,17 @@ import { sendLead } from '../lib/leads';
 
 type FormState = {
   nombre: string; email: string; telefono: string;
-  situacion: string; puede_pagar: string;
-  importe_inicial: string; pagado: string; pendiente: string;
-  meses_retraso: string; valor_mercado: string; dispuesto_vender: string;
-  zona: string; edad: string; website: string;
+  puede_pagar: string; situacion: string; dispuesto_vender: string;
+  importe_inicial: string; pagado: string; pendiente: string; meses_retraso: string;
+  valor_mercado: string; zona: string; edad: string; ingresos: string;
+  website: string;
 };
 type Errors = Partial<Record<keyof FormState, string>>;
 
 const EMPTY: FormState = {
-  nombre: '', email: '', telefono: '', situacion: '', puede_pagar: '', importe_inicial: '', pagado: '',
-  pendiente: '', meses_retraso: '', valor_mercado: '', dispuesto_vender: '', zona: '', edad: '', website: '',
+  nombre: '', email: '', telefono: '', puede_pagar: '', situacion: '', dispuesto_vender: '',
+  importe_inicial: '', pagado: '', pendiente: '', meses_retraso: '', valor_mercado: '', zona: '', edad: '', ingresos: '',
+  website: '',
 };
 
 const SITUACIONES = [
@@ -25,29 +26,46 @@ const SITUACIONES = [
   'Todavía pago, pero creo que pronto no podré hacerlo',
   'Otra situación',
 ];
-const PUEDE_PAGAR = ['Sí, puedo pagarla', 'No, tengo dificultades para pagarla'];
 const SI_NO = ['Sí', 'No'];
+const PREGUNTA_FONDO = '¿Estás dispuesto a que un fondo te pague el capital pendiente de la hipoteca en una compraventa, solvente la situación y te permita seguir viviendo en tu vivienda, mientras le vas pagando a plazos el importe que te ha adelantado para poder recomprar la parte que te han financiado?';
+
+const STEPS: { titulo: string; campos: (keyof FormState)[] }[] = [
+  { titulo: 'Tus datos de contacto', campos: ['nombre', 'email', 'telefono'] },
+  { titulo: 'Tu situación', campos: ['puede_pagar', 'situacion', 'dispuesto_vender'] },
+  { titulo: 'Tu hipoteca', campos: ['importe_inicial', 'pagado', 'pendiente', 'meses_retraso'] },
+  { titulo: 'Tu vivienda y tu hogar', campos: ['valor_mercado', 'zona', 'edad', 'ingresos'] },
+];
 
 export function LeadForm({ cta }: { cta: string }) {
   const [form, setForm] = useState<FormState>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
+  const [step, setStep] = useState(0);
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [fail, setFail] = useState('');
   const isMobile = useIsMobile();
   const set = (k: keyof FormState) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
   const twoCols = isMobile ? '1fr' : '1fr 1fr';
+  const last = step === STEPS.length - 1;
+
+  const validate = (campos: (keyof FormState)[]): Errors => {
+    const err: Errors = {};
+    for (const k of campos) {
+      const v = form[k].trim();
+      if (!v) err[k] = k === 'puede_pagar' || k === 'situacion' || k === 'dispuesto_vender' ? 'Selecciona una opción' : 'Campo obligatorio';
+    }
+    if (campos.includes('nombre') && !form.nombre.trim()) err.nombre = 'Indícanos cómo te llamas';
+    if (campos.includes('email') && !/^\S+@\S+\.\S+$/.test(form.email)) err.email = 'Revisa tu correo';
+    if (campos.includes('telefono') && !/^[0-9 +-]{8,}$/.test(form.telefono)) err.telefono = 'Teléfono no válido';
+    return err;
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const err: Errors = {};
-    if (!form.nombre.trim()) err.nombre = 'Indícanos cómo te llamas';
-    if (!/^\S+@\S+\.\S+$/.test(form.email)) err.email = 'Revisa tu email';
-    if (!/^[0-9 +-]{8,}$/.test(form.telefono)) err.telefono = 'Teléfono no válido';
-    (['situacion', 'puede_pagar', 'dispuesto_vender'] as const).forEach((k) => { if (!form[k]) err[k] = 'Selecciona una opción'; });
-    (['importe_inicial', 'pagado', 'pendiente', 'meses_retraso', 'valor_mercado', 'zona', 'edad'] as const).forEach((k) => { if (!form[k].trim()) err[k] = 'Campo obligatorio'; });
+    const err = validate(STEPS[step].campos);
     if (Object.keys(err).length) { setErrors(err); return; }
     setErrors({});
+    if (!last) { setStep(step + 1); return; }
     setFail('');
     setBusy(true);
     const ok = await sendLead({ tipo: 'embargado', ...form });
@@ -84,28 +102,57 @@ export function LeadForm({ cta }: { cta: string }) {
             </div>
           ) : (
             <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-              <h3 style={{ font: `500 ${isMobile ? '22px' : '26px'}/1.2 ${FONT_STACK}`, letterSpacing: '-0.02em', color: '#fff', margin: '0 0 4px', textWrap: 'balance' }}>Solicita un estudio de tu caso</h3>
               <input type="text" name="website" value={form.website} onChange={(e) => set('website')(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true"
                 style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
-              <DarkInput label="Nombre completo" value={form.nombre} onChange={set('nombre')} placeholder="María García" error={errors.nombre} />
-              <div style={{ display: 'grid', gridTemplateColumns: twoCols, gap: 18 }}>
-                <DarkInput label="Email" type="email" value={form.email} onChange={set('email')} placeholder="maria@ejemplo.com" error={errors.email} />
+              <div>
+                <div style={{ display: 'flex', gap: 6, marginBottom: 14 }}>
+                  {STEPS.map((_, i) => (
+                    <div key={i} style={{ flex: 1, height: 4, borderRadius: 9999, background: i <= step ? '#6FA9F9' : 'rgba(255,255,255,0.12)', transition: 'background 200ms' }} />
+                  ))}
+                </div>
+                <div style={{ font: `600 11px/1 ${FONT_STACK}`, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.5)', marginBottom: 10 }}>Paso {step + 1} de {STEPS.length}</div>
+                <h3 style={{ font: `500 ${isMobile ? '22px' : '26px'}/1.2 ${FONT_STACK}`, letterSpacing: '-0.02em', color: '#fff', margin: 0, textWrap: 'balance' }}>{STEPS[step].titulo}</h3>
+              </div>
+
+              {step === 0 && (<>
+                <DarkInput label="Nombre completo" value={form.nombre} onChange={set('nombre')} placeholder="María García" error={errors.nombre} />
+                <DarkInput label="Correo" type="email" value={form.email} onChange={set('email')} placeholder="maria@ejemplo.com" error={errors.email} />
                 <DarkInput label="Teléfono" value={form.telefono} onChange={set('telefono')} placeholder="+34 600 123 456" error={errors.telefono} />
-              </div>
-              <DarkSelect label="¿Cuál es tu situación?" value={form.situacion} onChange={set('situacion')} options={SITUACIONES} error={errors.situacion} />
-              <DarkSelect label="¿Puedes pagar la hipoteca?" value={form.puede_pagar} onChange={set('puede_pagar')} options={PUEDE_PAGAR} error={errors.puede_pagar} />
-              <div style={{ display: 'grid', gridTemplateColumns: twoCols, gap: 18 }}>
-                <DarkInput label="Importe inicial de la hipoteca" prefix="€" value={form.importe_inicial} onChange={set('importe_inicial')} placeholder="150.000" error={errors.importe_inicial} />
-                <DarkInput label="Pagado hasta ahora" prefix="€" value={form.pagado} onChange={set('pagado')} placeholder="30.000" error={errors.pagado} />
-                <DarkInput label="Capital pendiente" prefix="€" value={form.pendiente} onChange={set('pendiente')} placeholder="120.000" error={errors.pendiente} />
-                <DarkInput label="Valor de mercado actual" prefix="€" value={form.valor_mercado} onChange={set('valor_mercado')} placeholder="220.000" error={errors.valor_mercado} />
-                <DarkInput label="Meses de retraso" value={form.meses_retraso} onChange={set('meses_retraso')} placeholder="4" error={errors.meses_retraso} />
-                <DarkInput label="¿Qué edad tienes?" value={form.edad} onChange={set('edad')} placeholder="45" error={errors.edad} />
-              </div>
-              <DarkInput label="¿Dónde vives actualmente?" value={form.zona} onChange={set('zona')} placeholder="Barcelona" error={errors.zona} />
-              <DarkSelect label="¿Estás dispuesto a vender la vivienda y tener la opción de alquiler con derecho a compra?" value={form.dispuesto_vender} onChange={set('dispuesto_vender')} options={SI_NO} error={errors.dispuesto_vender} />
+              </>)}
+
+              {step === 1 && (<>
+                <DarkSelect label="¿Puedes pagar tu hipoteca actualmente?" value={form.puede_pagar} onChange={set('puede_pagar')} options={SI_NO} error={errors.puede_pagar} />
+                <DarkSelect label="¿En qué situación te encuentras?" value={form.situacion} onChange={set('situacion')} options={SITUACIONES} error={errors.situacion} />
+                <DarkSelect label={PREGUNTA_FONDO} long value={form.dispuesto_vender} onChange={set('dispuesto_vender')} options={SI_NO} error={errors.dispuesto_vender} />
+              </>)}
+
+              {step === 2 && (
+                <div style={{ display: 'grid', gridTemplateColumns: twoCols, gap: 18 }}>
+                  <DarkInput label="¿Cuál es el importe inicial de la hipoteca?" prefix="€" value={form.importe_inicial} onChange={set('importe_inicial')} placeholder="150.000" error={errors.importe_inicial} />
+                  <DarkInput label="¿Cuánto has pagado aproximadamente hasta ahora?" prefix="€" value={form.pagado} onChange={set('pagado')} placeholder="30.000" error={errors.pagado} />
+                  <DarkInput label="¿Cuánto capital te queda pendiente de pagar?" prefix="€" value={form.pendiente} onChange={set('pendiente')} placeholder="120.000" error={errors.pendiente} />
+                  <DarkInput label="¿Cuántos meses llevas de retraso?" value={form.meses_retraso} onChange={set('meses_retraso')} placeholder="4" error={errors.meses_retraso} />
+                </div>
+              )}
+
+              {step === 3 && (<>
+                <DarkInput label="¿Cuál es el precio estimado de tu vivienda según su valor de mercado actual?" prefix="€" value={form.valor_mercado} onChange={set('valor_mercado')} placeholder="220.000" error={errors.valor_mercado} />
+                <div style={{ display: 'grid', gridTemplateColumns: twoCols, gap: 18 }}>
+                  <DarkInput label="¿Dónde vives actualmente? (ciudad)" value={form.zona} onChange={set('zona')} placeholder="Barcelona" error={errors.zona} />
+                  <DarkInput label="¿Qué edad tienes?" value={form.edad} onChange={set('edad')} placeholder="45" error={errors.edad} />
+                </div>
+                <DarkInput label="¿Cuáles son los ingresos percibidos y comprobables del hogar?" prefix="€" value={form.ingresos} onChange={set('ingresos')} placeholder="2.500 al mes" error={errors.ingresos} />
+              </>)}
+
               {fail && <div style={{ font: `400 13px/1.4 ${FONT_STACK}`, color: '#FCA5A5' }}>{fail}</div>}
-              <Button type="submit" size="lg" fullWidth>{busy ? 'Enviando…' : cta}<ArrowRight size={16} /></Button>
+              <div style={{ display: 'flex', gap: 12 }}>
+                {step > 0 && (
+                  <Button type="button" variant="inverse-ghost" size="lg" onClick={() => { setErrors({}); setStep(step - 1); }}>Atrás</Button>
+                )}
+                <div style={{ flex: 1 }}>
+                  <Button type="submit" size="lg" fullWidth>{busy ? 'Enviando…' : last ? cta : 'Continuar'}<ArrowRight size={16} /></Button>
+                </div>
+              </div>
               <div style={{ font: `400 12px/1.5 ${FONT_STACK}`, color: 'rgba(255,255,255,0.45)', textAlign: 'center' }}>
                 La financiación está sujeta a estudio de viabilidad. No se garantiza su concesión ni la suspensión de procedimientos judiciales.
               </div>
@@ -120,7 +167,8 @@ export function LeadForm({ cta }: { cta: string }) {
   );
 }
 
-const labelStyle: React.CSSProperties = { font: `600 11px/1.3 ${FONT_STACK}`, color: 'rgba(255,255,255,0.55)', letterSpacing: '0.10em', textTransform: 'uppercase', marginBottom: 8 };
+const labelBase: React.CSSProperties = { font: `600 11px/1.3 ${FONT_STACK}`, color: 'rgba(255,255,255,0.55)', letterSpacing: '0.10em', textTransform: 'uppercase', marginBottom: 8 };
+const labelLong: React.CSSProperties = { font: `500 14px/1.45 ${FONT_STACK}`, color: 'rgba(255,255,255,0.8)', marginBottom: 10, textWrap: 'pretty' };
 
 function fieldShadow(error?: string, focus?: boolean) {
   return error ? '0 0 0 1.5px #EF4444' : focus ? '0 0 0 1.5px #6FA9F9, 0 0 0 5px rgba(111,169,249,0.15)' : 'inset 0 0 0 1px rgba(255,255,255,0.06)';
@@ -132,7 +180,7 @@ function DarkInput({ label, value, onChange, placeholder, type = 'text', prefix,
   const [focus, setFocus] = useState(false);
   return (
     <label>
-      <div style={labelStyle}>{label}</div>
+      <div style={label.length > 45 ? labelLong : labelBase}>{label}</div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: focus ? '#1C1F23' : 'rgba(255,255,255,0.04)', borderRadius: 12, padding: '14px 16px', boxShadow: fieldShadow(error, focus), transition: 'all 200ms cubic-bezier(0.2, 0.8, 0.2, 1)' }}>
         {prefix && <span style={{ color: 'rgba(255,255,255,0.5)', font: `500 15px ${FONT_STACK}` }}>{prefix}</span>}
         <input type={type} value={value || ''} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
@@ -143,13 +191,13 @@ function DarkInput({ label, value, onChange, placeholder, type = 'text', prefix,
   );
 }
 
-type DarkSelectProps = { label: string; value: string; onChange: (v: string) => void; options: string[]; error?: string };
+type DarkSelectProps = { label: string; value: string; onChange: (v: string) => void; options: string[]; error?: string; long?: boolean };
 
-function DarkSelect({ label, value, onChange, options, error }: DarkSelectProps) {
+function DarkSelect({ label, value, onChange, options, error, long }: DarkSelectProps) {
   const [focus, setFocus] = useState(false);
   return (
     <label>
-      <div style={labelStyle}>{label}</div>
+      <div style={long || label.length > 45 ? labelLong : labelBase}>{label}</div>
       <div style={{ background: focus ? '#1C1F23' : 'rgba(255,255,255,0.04)', borderRadius: 12, padding: '0 12px', boxShadow: fieldShadow(error, focus), transition: 'all 200ms cubic-bezier(0.2, 0.8, 0.2, 1)' }}>
         <select value={value} onChange={(e) => onChange(e.target.value)} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
           style={{ background: 'transparent', border: 0, outline: 0, font: `400 15px/1.4 ${FONT_STACK}`, color: value ? '#fff' : 'rgba(255,255,255,0.45)', width: '100%', padding: '14px 4px' }}>
