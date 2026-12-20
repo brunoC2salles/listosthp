@@ -1,0 +1,74 @@
+import React, { useEffect, useState } from 'react';
+import { Button } from './Button';
+import { ArrowRight } from './Icons';
+import { FONT_STACK } from './fontStack';
+import { sendLead, INVESTOR_WHATSAPP } from '../lib/leads';
+
+type F = { nombre: string; telefono: string; zona: string; ahorros: string; website: string };
+
+export function InvestorModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const [f, setF] = useState<F>({ nombre: '', telefono: '', zona: '', ahorros: '', website: '' });
+  const [err, setErr] = useState<string>('');
+  const [busy, setBusy] = useState(false);
+  const set = (k: keyof F) => (v: string) => setF((s) => ({ ...s, [k]: v }));
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prev; };
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!f.nombre.trim()) return setErr('Indícanos tu nombre');
+    if (!/^[0-9 +-]{9,}$/.test(f.telefono)) return setErr('Teléfono no válido');
+    if (!f.zona.trim()) return setErr('Indica la zona donde quieres invertir');
+    if (!f.ahorros.trim()) return setErr('Indica el total de tus ahorros');
+    setErr('');
+    setBusy(true);
+    const ok = await sendLead({ tipo: 'inversor', nombre: f.nombre, telefono: f.telefono, zona: f.zona, ahorros: f.ahorros, website: f.website });
+    setBusy(false);
+    if (!ok) return setErr('No hemos podido enviar tus datos. Inténtalo de nuevo en unos minutos.');
+    window.location.href = INVESTOR_WHATSAPP;
+  };
+
+  return (
+    <div role="dialog" aria-modal="true" aria-label="Invertir en viviendas" onClick={onClose}
+      style={{ position: 'fixed', inset: 0, zIndex: 100, background: 'rgba(10,11,13,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16, overflowY: 'auto' }}>
+      <div onClick={(e) => e.stopPropagation()}
+        style={{ background: '#fff', borderRadius: 24, padding: 32, width: '100%', maxWidth: 480, position: 'relative', boxShadow: '0 24px 64px rgba(10,11,13,0.25)' }}>
+        <button type="button" onClick={onClose} aria-label="Cerrar"
+          style={{ position: 'absolute', top: 16, right: 16, width: 36, height: 36, borderRadius: 9999, border: 0, background: '#F5F7FA', color: '#0A0B0D', font: `500 18px ${FONT_STACK}`, cursor: 'pointer' }}>×</button>
+        <h3 style={{ font: `500 26px/1.15 ${FONT_STACK}`, letterSpacing: '-0.02em', color: '#0A0B0D', margin: '0 40px 12px 0', textWrap: 'balance' }}>Invertir en viviendas de subasta</h3>
+        <p style={{ font: `400 15px/1.55 ${FONT_STACK}`, color: '#4B5563', margin: '0 0 24px', textWrap: 'pretty' }}>
+          Te presentamos la oportunidad de invertir en viviendas de subasta con hasta un 40% de descuento sobre el precio, mediante la compraventa de viviendas de nuestros clientes y la cesión de derechos para alquiler con derecho a compra a nuestros clientes.
+        </p>
+        <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <input type="text" name="website" value={f.website} onChange={(e) => set('website')(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true"
+            style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
+          <Field label="Nombre" value={f.nombre} onChange={set('nombre')} placeholder="María García" />
+          <Field label="Teléfono" value={f.telefono} onChange={set('telefono')} placeholder="+34 600 123 456" />
+          <Field label="Zona donde quieres invertir" value={f.zona} onChange={set('zona')} placeholder="Barcelona" />
+          <Field label="Total de ahorros" value={f.ahorros} onChange={set('ahorros')} placeholder="80.000 €" />
+          {err && <div style={{ font: `400 13px/1.4 ${FONT_STACK}`, color: '#B91C1C' }}>{err}</div>}
+          <Button type="submit" size="lg" fullWidth>{busy ? 'Enviando…' : 'Continuar por WhatsApp'}<ArrowRight size={16} /></Button>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+function Field({ label, value, onChange, placeholder }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string }) {
+  return (
+    <label>
+      <div style={{ font: `600 11px/1 ${FONT_STACK}`, color: '#4B5563', letterSpacing: '0.10em', textTransform: 'uppercase', marginBottom: 8 }}>{label}</div>
+      <input value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)}
+        style={{ width: '100%', boxSizing: 'border-box', border: '1px solid #E5E7EB', borderRadius: 12, padding: '14px 16px', font: `400 15px/1.4 ${FONT_STACK}`, color: '#0A0B0D', outline: 0, background: '#fff' }} />
+    </label>
+  );
+}

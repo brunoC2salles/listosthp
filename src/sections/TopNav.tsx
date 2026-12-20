@@ -14,9 +14,10 @@ const navLink: CSSProperties = {
 type Props = {
   cta: string;
   onCTA: () => void;
+  onInvest: () => void;
 };
 
-export function TopNav({ cta, onCTA }: Props) {
+export function TopNav({ cta, onCTA, onInvest }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const isMobile = useIsMobile();
 
@@ -46,8 +47,9 @@ export function TopNav({ cta, onCTA }: Props) {
             <a href="#metodo" style={navLink}>Método</a>
           </nav>
         )}
-        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-          <Button size={isMobile ? "sm" : "md"} onClick={onCTA}>{cta}</Button>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: isMobile ? 8 : 12 }}>
+          <Button variant="secondary" size={isMobile ? 'sm' : 'md'} onClick={onInvest}>{isMobile ? 'Invertir' : 'Invertir en Viviendas'}</Button>
+          <Button size={isMobile ? 'sm' : 'md'} onClick={onCTA}>{cta}</Button>
         </div>
       </div>
     </header>
