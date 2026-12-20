@@ -18,11 +18,11 @@ export function EmotionalSection({ onCTA }: { onCTA: () => void }) {
       <SectionNode />
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         <SectionHeader eyebrow="Las personas por delante de todo" maxWidth={820}>
-          Una vivienda es <span style={{ color: '#3D8BF7' }}>mucho más</span> que una deuda.
+          Una vivienda es <span style={{ color: '#3D8BF7', whiteSpace: 'nowrap' }}>mucho más</span> que una deuda.
         </SectionHeader>
-        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, minmax(0, 1fr))', gap: isMobile ? 20 : 56, maxWidth: 1000, margin: '0 auto' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 720, margin: '0 auto' }}>
           {PARAGRAPHS.map((p, i) => (
-            <p key={i} style={{ font: `400 ${isMobile ? '17px' : '18px'}/1.65 ${FONT_STACK}`, color: '#1A1A1A', margin: 0, textAlign: 'center', textWrap: 'pretty' }}>{p}</p>
+            <p key={i} style={{ font: `400 ${isMobile ? '17px' : '19px'}/1.65 ${FONT_STACK}`, color: '#1A1A1A', margin: 0, textAlign: 'center', textWrap: 'pretty' }}>{p}</p>
           ))}
         </div>
         <div style={{ maxWidth: 720, margin: isMobile ? '40px auto 0' : '56px auto 0', textAlign: 'center' }}>

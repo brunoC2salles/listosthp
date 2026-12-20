@@ -18,9 +18,9 @@ export function Commitment() {
         <SectionHeader eyebrow="Nuestro compromiso" maxWidth={820}>
           Detrás de cada número hay una vida.
         </SectionHeader>
-        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, minmax(0, 1fr))', gap: isMobile ? 20 : 56, maxWidth: 1000, margin: '0 auto' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 720, margin: '0 auto' }}>
           {PARAGRAPHS.map((p, i) => (
-            <p key={i} style={{ font: `400 ${isMobile ? '17px' : '18px'}/1.65 ${FONT_STACK}`, color: '#1A1A1A', margin: 0, textAlign: 'center', textWrap: 'pretty' }}>{p}</p>
+            <p key={i} style={{ font: `400 ${isMobile ? '17px' : '19px'}/1.65 ${FONT_STACK}`, color: '#1A1A1A', margin: 0, textAlign: 'center', textWrap: 'pretty' }}>{p}</p>
           ))}
         </div>
         <div style={{ textAlign: 'center', marginTop: isMobile ? 36 : 48 }}>

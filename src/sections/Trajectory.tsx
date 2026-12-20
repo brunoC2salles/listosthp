@@ -31,7 +31,7 @@ export function Trajectory() {
             </div>
           ))}
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, minmax(0, 1fr))', gap: isMobile ? 20 : 56, maxWidth: 1000, margin: '0 auto' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 720, margin: '0 auto' }}>
           {PARAGRAPHS.map((p, i) => (
             <p key={i} style={{ font: `400 ${isMobile ? '16px' : '18px'}/1.65 ${FONT_STACK}`, color: 'rgba(255,255,255,0.72)', margin: 0, textAlign: 'center', textWrap: 'pretty' }}>{p}</p>
           ))}
