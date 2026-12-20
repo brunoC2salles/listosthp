@@ -102,7 +102,7 @@ export function LeadForm({ cta }: { cta: string }) {
             </div>
           ) : (
             <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-              <input type="text" name="website" value={form.website} onChange={(e) => set('website')(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true"
+              <input type="text" name="hp_ref" id="hp_ref" data-lpignore="true" data-1p-ignore="true" value={form.website} onChange={(e) => set('website')(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true"
                 style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
               <div>
                 <div style={{ display: 'flex', gap: 6, marginBottom: 14 }}>
