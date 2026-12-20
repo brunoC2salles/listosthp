@@ -1,5 +1,6 @@
 import React from 'react';
-import { Eyebrow } from '../ui/Eyebrow';
+import { SectionHeader } from '../ui/SectionHeader';
+import { SectionNode } from '../ui/SectionNode';
 import { Button } from '../ui/Button';
 import { ArrowRight } from '../ui/Icons';
 import { FONT_STACK } from '../ui/fontStack';
@@ -13,26 +14,25 @@ const PARAGRAPHS = [
 export function EmotionalSection({ onCTA }: { onCTA: () => void }) {
   const isMobile = useIsMobile();
   return (
-    <section id="por-que" style={{ background: '#FFFFFF', padding: isMobile ? '48px 20px' : '72px 40px' }}>
+    <section id="por-que" style={{ position: 'relative', background: '#FFFFFF', padding: isMobile ? '56px 20px' : '96px 40px' }}>
+      <SectionNode />
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1.1fr', gap: isMobile ? 32 : 96, alignItems: 'start' }}>
-          <div>
-            <Eyebrow>Las personas por delante de todo</Eyebrow>
-            <h2 style={{ font: `400 ${isMobile ? '34px' : '56px'}/1.05 ${FONT_STACK}`, letterSpacing: '-0.035em', color: '#0A0B0D', margin: '24px 0 0', textWrap: 'balance' }}>
-              Una vivienda es <span style={{ color: '#3D8BF7' }}>mucho más</span> que una deuda.
-            </h2>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? 16 : 24, paddingTop: isMobile ? 8 : 32 }}>
-            {PARAGRAPHS.map((p, i) => (
-              <p key={i} style={{ font: `400 18px/1.6 ${FONT_STACK}`, color: '#1A1A1A', margin: 0, maxWidth: 560, textWrap: 'pretty' }}>{p}</p>
-            ))}
-            <p style={{ font: `500 18px/1.6 ${FONT_STACK}`, color: '#0A0B0D', margin: '8px 0 0', maxWidth: 560, letterSpacing: '-0.01em', borderLeft: '3px solid #3D8BF7', paddingLeft: 20, textWrap: 'pretty' }}>
-              Tu situación económica no determina tu valor como persona.
-            </p>
-            <div style={{ marginTop: 8 }}>
-              <Button size="lg" onClick={onCTA} fullWidth={isMobile}>Hablemos de tu situación<ArrowRight size={16} /></Button>
-            </div>
-          </div>
+        <SectionHeader eyebrow="Las personas por delante de todo" maxWidth={820}>
+          Una vivienda es <span style={{ color: '#3D8BF7' }}>mucho más</span> que una deuda.
+        </SectionHeader>
+        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, minmax(0, 1fr))', gap: isMobile ? 20 : 56, maxWidth: 1000, margin: '0 auto' }}>
+          {PARAGRAPHS.map((p, i) => (
+            <p key={i} style={{ font: `400 ${isMobile ? '17px' : '18px'}/1.65 ${FONT_STACK}`, color: '#1A1A1A', margin: 0, textAlign: 'center', textWrap: 'pretty' }}>{p}</p>
+          ))}
+        </div>
+        <div style={{ maxWidth: 720, margin: isMobile ? '40px auto 0' : '56px auto 0', textAlign: 'center' }}>
+          <div aria-hidden="true" style={{ width: 48, height: 3, borderRadius: 2, background: '#3D8BF7', margin: '0 auto 24px' }} />
+          <p style={{ font: `500 ${isMobile ? '22px' : '28px'}/1.35 ${FONT_STACK}`, letterSpacing: '-0.02em', color: '#0A0B0D', margin: 0, textWrap: 'balance' }}>
+            Tu situación económica no determina tu valor como persona.
+          </p>
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'center', marginTop: isMobile ? 32 : 44 }}>
+          <Button size="lg" onClick={onCTA} fullWidth={isMobile} style={{ whiteSpace: 'normal', maxWidth: '100%' }}>Hablemos de tu situación<ArrowRight size={16} /></Button>
         </div>
       </div>
     </section>

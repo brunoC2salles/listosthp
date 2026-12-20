@@ -11,6 +11,7 @@ import { Testimonials } from '../sections/Testimonials';
 import { LeadForm } from '../sections/LeadForm';
 import { Faq } from '../sections/Faq';
 import { Footer } from '../sections/Footer';
+import { SectionNode } from '../ui/SectionNode';
 import { goToTally } from '../constants';
 
 const HEADLINE = '¿No llegas a pagar tu hipoteca y el banco te ha cerrado las puertas?';
@@ -30,7 +31,10 @@ export function HomePage() {
       <SpeedBanner />
       <Commitment />
       <Testimonials cta={HERO_CTA} onCTA={goToTally} />
-      <LeadForm cta={FORM_CTA} />
+      <div style={{ position: 'relative' }}>
+        <SectionNode />
+        <LeadForm cta={FORM_CTA} />
+      </div>
       <Faq />
       <Footer />
     </div>

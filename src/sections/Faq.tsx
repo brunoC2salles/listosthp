@@ -1,4 +1,5 @@
 import React from 'react';
+import { SectionHeader } from '../ui/SectionHeader';
 import { FONT_STACK } from '../ui/fontStack';
 import { useIsMobile } from '../hooks/useIsMobile';
 
@@ -12,16 +13,14 @@ const FAQS = [
 export function Faq() {
   const isMobile = useIsMobile();
   return (
-    <section id="faq" style={{ background: '#FFFFFF', padding: isMobile ? '48px 20px' : '72px 40px' }}>
+    <section id="faq" style={{ background: '#FFFFFF', padding: isMobile ? '56px 20px' : '96px 40px' }}>
       <div style={{ maxWidth: 820, margin: '0 auto' }}>
-        <h2 style={{ font: `400 ${isMobile ? '32px' : '52px'}/1.08 ${FONT_STACK}`, letterSpacing: '-0.03em', color: '#0A0B0D', margin: '0 0 32px', textWrap: 'balance' }}>
-          Preguntas frecuentes
-        </h2>
-        <div>
+        <SectionHeader>Preguntas frecuentes</SectionHeader>
+        <div style={{ borderTop: '1px solid #E5E7EB' }}>
           {FAQS.map((f) => (
-            <details key={f.q} style={{ borderBottom: '1px solid #E5E7EB', padding: '20px 0' }}>
+            <details key={f.q} style={{ borderBottom: '1px solid #E5E7EB', padding: '22px 0' }}>
               <summary style={{ cursor: 'pointer', font: `600 ${isMobile ? '17px' : '19px'}/1.4 ${FONT_STACK}`, letterSpacing: '-0.01em', color: '#0A0B0D' }}>{f.q}</summary>
-              <p style={{ font: `400 16px/1.6 ${FONT_STACK}`, color: '#4B5563', margin: '12px 0 0', textWrap: 'pretty' }}>{f.a}</p>
+              <p style={{ font: `400 16px/1.65 ${FONT_STACK}`, color: '#4B5563', margin: '12px 0 0', textWrap: 'pretty' }}>{f.a}</p>
             </details>
           ))}
         </div>
