@@ -4,10 +4,12 @@ export type LeadPayload = Record<string, string> & { tipo: 'inversor' | 'embarga
 
 export async function sendLead(payload: LeadPayload): Promise<boolean> {
   try {
+    // El campo oculto se llama "website" en el estado del formulario; al servidor viaja como "hp_ref".
+    const { website, ...rest } = payload;
     const r = await fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+      body: JSON.stringify({ ...rest, hp_ref: website || '' }),
     });
     return r.ok;
   } catch {

@@ -49,7 +49,7 @@ export function InvestorModal({ open, onClose }: { open: boolean; onClose: () =>
           Te presentamos la oportunidad de invertir en viviendas de subasta con hasta un 40% de descuento sobre el precio, mediante la compraventa de viviendas de nuestros clientes y la cesión de derechos para alquiler con derecho a compra a nuestros clientes.
         </p>
         <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <input type="text" name="website" value={f.website} onChange={(e) => set('website')(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true"
+          <input type="text" name="hp_ref" id="hp_ref_inv" data-lpignore="true" data-1p-ignore="true" value={f.website} onChange={(e) => set('website')(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true"
             style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
           <Field label="Nombre" value={f.nombre} onChange={set('nombre')} placeholder="María García" />
           <Field label="Correo" value={f.email} onChange={set('email')} placeholder="maria@ejemplo.com" />
