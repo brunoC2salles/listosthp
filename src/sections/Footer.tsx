@@ -5,11 +5,11 @@ import { useIsMobile } from '../hooks/useIsMobile';
 
 const COLUMNS = [
   {
-    h: 'Producto',
+    h: 'Navegación',
     items: [
-      { label: 'Beneficios', href: '/#beneficios' },
-      { label: 'Simulador', href: '/#simulador' },
-      { label: 'Cómo funciona', href: '/#por-que' },
+      { label: 'Alternativas', href: '/#alternativas' },
+      { label: 'Método', href: '/#metodo' },
+      { label: 'Preguntas frecuentes', href: '/#faq' },
     ],
   },
   {
@@ -31,7 +31,7 @@ export function Footer() {
           <div>
             <Logo />
             <p style={{ font: `400 14px/1.6 ${FONT_STACK}`, color: '#6B7280', margin: '20px 0 0', maxWidth: 320 }}>
-              Tu hipoteca posible.
+              Las personas por delante de todo.
             </p>
           </div>
           {COLUMNS.map((c) => (

@@ -3,11 +3,12 @@ import { Eyebrow } from '../ui/Eyebrow';
 import { Button } from '../ui/Button';
 import { ArrowRight, Check } from '../ui/Icons';
 import { TrustStrip } from './TrustStrip';
-import { WHATSAPP_URL } from '../constants';
 import { FONT_STACK } from '../ui/fontStack';
 import { useIsMobile } from '../hooks/useIsMobile';
 
 type Props = { headline: string; cta: string; onCTA: () => void };
+
+const NOTES = ['Escucha personal', 'Estudio individualizado', 'Sin promesas de aprobación'];
 
 export function Hero({ headline, cta, onCTA }: Props) {
   const isMobile = useIsMobile();
@@ -16,19 +17,19 @@ export function Hero({ headline, cta, onCTA }: Props) {
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1.15fr', gap: isMobile ? 40 : 64, alignItems: 'center', padding: isMobile ? '24px 0 40px' : '24px 0 56px' }}>
           <div>
-            <Eyebrow>De inicio a fin contigo</Eyebrow>
-            <h1 style={{ font: `400 ${isMobile ? '42px' : '80px'}/1.02 ${FONT_STACK}`, letterSpacing: '-0.04em', color: '#0A0B0D', margin: isMobile ? '20px 0 16px' : '32px 0 28px', textWrap: 'balance' }}>{headline}</h1>
-            <p style={{ font: `400 18px/1.55 ${FONT_STACK}`, color: '#4B5563', margin: '0 0 32px', maxWidth: 540 }}>
-              Por esto te acompañamos en todo el proceso, desde encontrar tu vivienda hasta la firma.
+            <Eyebrow>Refinanciación hipotecaria · Estudio personalizado</Eyebrow>
+            <h1 style={{ font: `400 ${isMobile ? '36px' : '56px'}/1.06 ${FONT_STACK}`, letterSpacing: '-0.035em', color: '#0A0B0D', margin: isMobile ? '20px 0 16px' : '28px 0 24px', textWrap: 'balance' }}>{headline}</h1>
+            <p style={{ font: `600 ${isMobile ? '19px' : '22px'}/1.35 ${FONT_STACK}`, letterSpacing: '-0.015em', color: '#3D8BF7', margin: '0 0 16px', maxWidth: 540, textWrap: 'balance' }}>
+              En Tu Hogar Posible buscamos la mejor solución para tu situación.
+            </p>
+            <p style={{ font: `400 18px/1.55 ${FONT_STACK}`, color: '#4B5563', margin: '0 0 32px', maxWidth: 540, textWrap: 'pretty' }}>
+              Estudiamos alternativas de refinanciación para afrontar dificultades hipotecarias y valorar las posibilidades de conservar tu vivienda.
             </p>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-              <Button size={isMobile ? "lg" : "xl"} onClick={onCTA} fullWidth={isMobile}>{cta}<ArrowRight size={18} /></Button>
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={{ font: `600 15px ${FONT_STACK}`, color: '#1A1A1A', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6, padding: '14px 8px', width: isMobile ? '100%' : 'auto', justifyContent: isMobile ? 'center' : 'flex-start' }}>
-                Descubre más<span style={{ color: '#3D8BF7' }}>→</span>
-              </a>
+              <Button size={isMobile ? 'lg' : 'xl'} onClick={onCTA} fullWidth={isMobile} style={isMobile ? { whiteSpace: 'normal' } : undefined}>{cta}<ArrowRight size={18} /></Button>
             </div>
-            <div style={{ display: 'flex', gap: isMobile ? 16 : 28, marginTop: isMobile ? 32 : 48, flexWrap: 'wrap' }}>
-              {['Respuesta en 24 h', '100% online'].map((t) => (
+            <div style={{ display: 'flex', gap: isMobile ? 12 : 28, marginTop: isMobile ? 28 : 40, flexWrap: 'wrap' }}>
+              {NOTES.map((t) => (
                 <div key={t} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, font: `500 13px/1 ${FONT_STACK}`, color: '#6B7280' }}>
                   <span style={{ color: '#3D8BF7', display: 'inline-flex' }}><Check size={14} /></span>{t}
                 </div>

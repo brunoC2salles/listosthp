@@ -29,23 +29,16 @@ export function LeadForm({ cta }: { cta: string }) {
     <section id="contacto" style={{ background: '#0A0B0D', padding: isMobile ? '48px 20px' : '72px 40px', color: '#fff' }}>
       <div style={{ maxWidth: 1280, margin: '0 auto', display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: isMobile ? 40 : 96, alignItems: 'center' }}>
         <div>
-          <div style={{ font: `600 11px/1 ${FONT_STACK}`, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)' }}>Empezar</div>
-          <h2 style={{ font: `400 ${isMobile ? '36px' : '64px'}/1.04 ${FONT_STACK}`, letterSpacing: '-0.035em', color: '#fff', margin: '20px 0 24px', textWrap: 'balance' }}>
-            Cuéntanos tu situación.{' '}<span style={{ color: '#6FA9F9' }}>Nosotros te decimos cómo.</span>
+          <div style={{ font: `600 11px/1 ${FONT_STACK}`, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)' }}>Atención personalizada</div>
+          <h2 style={{ font: `400 ${isMobile ? '34px' : '56px'}/1.06 ${FONT_STACK}`, letterSpacing: '-0.035em', color: '#fff', margin: '20px 0 24px', textWrap: 'balance' }}>
+            Mereces que alguien{' '}<span style={{ color: '#6FA9F9' }}>escuche tu historia.</span>
           </h2>
-          <p style={{ font: `400 17px/1.6 ${FONT_STACK}`, color: 'rgba(255,255,255,0.7)', margin: 0, maxWidth: 460 }}>
-            Te llamamos en menos de 24 h con un estudio personalizado. Sin compromiso, sin afectar tu scoring.
+          <p style={{ font: `400 17px/1.6 ${FONT_STACK}`, color: 'rgba(255,255,255,0.7)', margin: 0, maxWidth: 480, textWrap: 'pretty' }}>
+            Cuéntanos qué necesitas resolver. El primer paso es conocer tu situación y valorar las alternativas que puedan existir.
           </p>
-          <div style={{ marginTop: isMobile ? 32 : 40, display: 'flex', flexDirection: 'column', gap: 14 }}>
-            {['Estudio personalizado', 'Te acompañamos hasta las llaves'].map((t) => (
-              <div key={t} style={{ display: 'inline-flex', alignItems: 'center', gap: 12, font: `500 15px ${FONT_STACK}`, color: 'rgba(255,255,255,0.85)' }}>
-                <span style={{ width: 22, height: 22, borderRadius: 9999, background: 'rgba(61,139,247,0.18)', color: '#6FA9F9', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Check size={12} />
-                </span>
-                {t}
-              </div>
-            ))}
-          </div>
+          <p style={{ font: `400 14px/1.6 ${FONT_STACK}`, color: 'rgba(255,255,255,0.55)', margin: '24px 0 0', maxWidth: 480, textWrap: 'pretty' }}>
+            Si existe un procedimiento judicial en curso, es fundamental actuar dentro de los plazos establecidos. En Tu Hogar Posible te orientamos y buscamos a los profesionales especializados más adecuados para tu situación, con el objetivo de encontrar la mejor solución posible.
+          </p>
         </div>
         <div style={{ background: '#141618', borderRadius: 24, padding: isMobile ? 24 : 40, border: '1px solid rgba(255,255,255,0.06)' }}>
           {sent ? (
@@ -55,16 +48,20 @@ export function LeadForm({ cta }: { cta: string }) {
               </div>
               <h3 style={{ font: `400 28px/1.15 ${FONT_STACK}`, color: '#fff', margin: '0 0 12px', letterSpacing: '-0.02em' }}>Recibido, {form.nombre.split(' ')[0]}.</h3>
               <p style={{ font: `400 16px/1.55 ${FONT_STACK}`, color: 'rgba(255,255,255,0.7)', margin: 0 }}>
-                Te llamamos en menos de 24 h al {form.telefono}. Si prefieres, agendamos una hora concreta por email.
+                Estudiaremos tu caso y nos pondremos en contacto contigo en el {form.telefono}.
               </p>
             </div>
           ) : (
             <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+              <h3 style={{ font: `500 ${isMobile ? '22px' : '26px'}/1.2 ${FONT_STACK}`, letterSpacing: '-0.02em', color: '#fff', margin: '0 0 4px', textWrap: 'balance' }}>Solicita un estudio de tu caso</h3>
               <DarkInput label="Nombre completo" value={form.nombre} onChange={set('nombre')} placeholder="María García" error={errors.nombre} />
               <DarkInput label="Email" type="email" value={form.email} onChange={set('email')} placeholder="maria@ejemplo.com" error={errors.email} />
               <DarkInput label="Teléfono" value={form.telefono} onChange={set('telefono')} placeholder="+34 600 123 456" error={errors.telefono} />
               <DarkInput label="Importe aproximado de la vivienda" prefix="€" value={form.importe} onChange={set('importe')} placeholder="220.000" />
               <Button type="submit" size="lg" fullWidth>{cta}<ArrowRight size={16} /></Button>
+              <div style={{ font: `400 12px/1.5 ${FONT_STACK}`, color: 'rgba(255,255,255,0.45)', textAlign: 'center' }}>
+                La financiación está sujeta a estudio de viabilidad. No se garantiza su concesión ni la suspensión de procedimientos judiciales.
+              </div>
               <div style={{ font: `400 12px/1.5 ${FONT_STACK}`, color: 'rgba(255,255,255,0.45)', textAlign: 'center' }}>
                 Al enviar aceptas nuestra <a href="/legal/" style={{ color: 'rgba(255,255,255,0.7)' }}>política de privacidad</a>.
               </div>

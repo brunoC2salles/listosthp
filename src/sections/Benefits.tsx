@@ -1,63 +1,35 @@
-import React, { ComponentType } from 'react';
+import React from 'react';
 import { Eyebrow } from '../ui/Eyebrow';
-import { ArrowRight, ShieldIcon, HomeIcon, HeartIcon } from '../ui/Icons';
-import { PhotoPlaceholder } from '../ui/PhotoPlaceholder';
 import { FONT_STACK } from '../ui/fontStack';
 import { useIsMobile } from '../hooks/useIsMobile';
 
-type Benefit = { eyebrow: string; title: string; body: string; Icon: ComponentType<{ size?: number }>; photoLabel: string; photo?: string };
-
-interface BenefitRowProps {
-  b: Benefit;
-  reverse: boolean;
-  isMobile: boolean;
-  key?: React.Key;
-}
-
-const BENEFITS: Benefit[] = [
-  { eyebrow: '01 — Más de 20 bancos', title: 'Las mejores condiciones para tu hipoteca', body: 'Trabajamos con más de 20 bancos, lo que nos permite acceder a mejores condiciones y encontrar opciones que se adapten a tu situación.', Icon: ShieldIcon, photoLabel: 'pareja firmando contrato', photo: 'https://i.postimg.cc/G3GhCYQ2/benefit-1.png' },
-  { eyebrow: '02 — Te ayudamos a encontrarla', title: 'Encuentra tu vivienda', body: 'Te ayudamos a buscar la vivienda que encaja con tu situación y tu presupuesto, y te acompañamos en cada paso hasta la firma.', Icon: HomeIcon, photoLabel: 'edificio residencial moderno', photo: 'https://i.postimg.cc/wTkqtpZC/benefit-2.png' },
-  { eyebrow: '03 — Renegociamos tu hipoteca', title: 'No pierdas tu casa', body: 'Si tu cuota se ha vuelto difícil de pagar, renegociamos tu hipoteca con el banco para que no pierdas tu vivienda. Y si lo que necesitas es liquidez, reorganizamos tu financiación para que tengas más margen cada mes.', Icon: HeartIcon, photoLabel: 'familia mirando su nueva casa', photo: 'https://i.postimg.cc/HsmWsxZ4/benefit-3.png' },
+const ITEMS = [
+  { num: '01', title: 'Riesgo de perder la vivienda', body: 'Valoración de alternativas ante impagos o procedimientos hipotecarios, según la fase y circunstancias del caso.' },
+  { num: '02', title: 'Refinanciación hipotecaria', body: 'Estudio de posibles cambios en las condiciones de financiación, considerando cuotas, plazos, costes y riesgos.' },
+  { num: '03', title: 'Deudas y negativas bancarias', body: 'Análisis de opciones para reorganizar compromisos financieros cuando las vías habituales no han funcionado.' },
 ];
 
 export function Benefits() {
   const isMobile = useIsMobile();
   return (
-    <section id="beneficios" style={{ background: '#FFFFFF', padding: isMobile ? '48px 20px' : '64px 40px' }}>
+    <section id="alternativas" style={{ background: '#F5F7FA', padding: isMobile ? '48px 20px' : '72px 40px' }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
-        <div style={{ marginBottom: isMobile ? 40 : 80 }}>
-          <Eyebrow>Por qué Tu Hogar Posible</Eyebrow>
-          <h2 style={{ font: `400 ${isMobile ? '36px' : '64px'}/1.05 ${FONT_STACK}`, letterSpacing: '-0.02em', color: '#0A0B0D', margin: '20px 0 0', whiteSpace: isMobile ? 'normal' : 'nowrap' }}>
-            Tres razones para decir <em style={{ color: '#3D8BF7', fontStyle: 'italic' }}>sí</em> hoy.
+        <div style={{ marginBottom: isMobile ? 32 : 56 }}>
+          <Eyebrow>Ámbitos de estudio</Eyebrow>
+          <h2 style={{ font: `400 ${isMobile ? '32px' : '52px'}/1.08 ${FONT_STACK}`, letterSpacing: '-0.03em', color: '#0A0B0D', margin: '20px 0 0', textWrap: 'balance' }}>
+            ¿Qué alternativas podemos <em style={{ color: '#3D8BF7', fontStyle: 'italic' }}>valorar</em>?
           </h2>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? 40 : 64 }}>
-          {BENEFITS.map((b, i) => <BenefitRow key={b.title} b={b} reverse={isMobile ? false : i % 2 === 1} isMobile={isMobile} />)}
+        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, minmax(0, 1fr))', gap: isMobile ? 16 : 24 }}>
+          {ITEMS.map((it) => (
+            <article key={it.num} style={{ background: '#FFFFFF', border: '1px solid #E5E7EB', borderRadius: 20, padding: isMobile ? 24 : 32 }}>
+              <div style={{ font: `600 13px/1 ${FONT_STACK}`, letterSpacing: '0.14em', color: '#3D8BF7', marginBottom: 20 }}>{it.num}</div>
+              <h3 style={{ font: `500 ${isMobile ? '22px' : '26px'}/1.15 ${FONT_STACK}`, letterSpacing: '-0.02em', color: '#0A0B0D', margin: '0 0 12px', textWrap: 'balance' }}>{it.title}</h3>
+              <p style={{ font: `400 16px/1.6 ${FONT_STACK}`, color: '#4B5563', margin: 0, textWrap: 'pretty' }}>{it.body}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
-  );
-}
-
-function BenefitRow({ b, reverse, isMobile }: BenefitRowProps) {
-  return (
-    <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: isMobile ? 32 : 80, alignItems: 'center', direction: reverse ? 'rtl' : 'ltr' }}>
-      <div style={{ direction: 'ltr' }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 44, height: 44, borderRadius: 12, background: '#EEF4FD', color: '#3D8BF7', marginBottom: 20 }}>
-          <b.Icon size={20} />
-        </div>
-        <Eyebrow>{b.eyebrow}</Eyebrow>
-        <h3 style={{ font: `400 ${isMobile ? '28px' : '40px'}/1.1 ${FONT_STACK}`, letterSpacing: '-0.025em', color: '#0A0B0D', margin: '14px 0 16px', textWrap: 'balance' }}>{b.title}</h3>
-        <p style={{ font: `400 16px/1.6 ${FONT_STACK}`, color: '#4B5563', margin: 0, maxWidth: 480 }}>{b.body}</p>
-        <div style={{ marginTop: 24, display: 'inline-flex', alignItems: 'center', gap: 8, font: `600 14px ${FONT_STACK}`, color: '#3D8BF7' }}>
-          Saber más <ArrowRight size={14} />
-        </div>
-      </div>
-      <div style={{ direction: 'ltr', order: isMobile ? -1 : 0 }}>
-        {b.photo
-          ? <div style={{ aspectRatio: '5 / 4', borderRadius: 20, overflow: 'hidden', background: '#F3F4F6' }}><img src={b.photo} alt={b.photoLabel} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} /></div>
-          : <PhotoPlaceholder label={b.photoLabel} ratio="5 / 4" radius={20} />}
-      </div>
-    </div>
   );
 }

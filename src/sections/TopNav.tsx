@@ -42,8 +42,8 @@ export function TopNav({ cta, onCTA }: Props) {
         <Logo />
         {!isMobile && (
           <nav style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 32 }}>
-            <a href="#beneficios" style={navLink}>Beneficios</a>
-            <a href="#simulador" style={navLink}>Simulador</a>
+            <a href="#alternativas" style={navLink}>Alternativas</a>
+            <a href="#metodo" style={navLink}>Método</a>
           </nav>
         )}
         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
