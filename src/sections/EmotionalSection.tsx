@@ -14,24 +14,24 @@ const PARAGRAPHS = [
 export function EmotionalSection({ onCTA }: { onCTA: () => void }) {
   const isMobile = useIsMobile();
   return (
-    <section id="por-que" style={{ position: 'relative', background: '#FFFFFF', padding: isMobile ? '56px 20px' : '96px 40px' }}>
+    <section id="por-que" style={{ position: 'relative', background: '#FFFFFF', padding: isMobile ? '56px 20px' : '88px 40px' }}>
       <SectionNode />
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         <SectionHeader eyebrow="Las personas por delante de todo" maxWidth={820}>
           Una vivienda es <span style={{ color: '#3D8BF7', whiteSpace: 'nowrap' }}>mucho más</span> que una deuda.
         </SectionHeader>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 720, margin: '0 auto' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? 20 : 16, maxWidth: isMobile ? 720 : 1200, margin: '0 auto' }}>
           {PARAGRAPHS.map((p, i) => (
-            <p key={i} style={{ font: `400 ${isMobile ? '17px' : '19px'}/1.65 ${FONT_STACK}`, color: '#1A1A1A', margin: 0, textAlign: 'center', textWrap: 'pretty' }}>{p}</p>
+            <p key={i} style={{ font: `400 ${isMobile ? '17px' : '18px'}/1.6 ${FONT_STACK}`, color: '#1A1A1A', margin: 0, textAlign: 'center', textWrap: 'balance' }}>{p}</p>
           ))}
         </div>
-        <div style={{ maxWidth: 720, margin: isMobile ? '40px auto 0' : '56px auto 0', textAlign: 'center' }}>
+        <div style={{ maxWidth: 720, margin: isMobile ? '40px auto 0' : '48px auto 0', textAlign: 'center' }}>
           <div aria-hidden="true" style={{ width: 48, height: 3, borderRadius: 2, background: '#3D8BF7', margin: '0 auto 24px' }} />
           <p style={{ font: `500 ${isMobile ? '22px' : '28px'}/1.35 ${FONT_STACK}`, letterSpacing: '-0.02em', color: '#0A0B0D', margin: 0, textWrap: 'balance' }}>
             Tu situación económica no determina tu valor como persona.
           </p>
         </div>
-        <div style={{ display: 'flex', justifyContent: 'center', marginTop: isMobile ? 32 : 44 }}>
+        <div style={{ display: 'flex', justifyContent: 'center', marginTop: isMobile ? 32 : 40 }}>
           <Button size="lg" onClick={onCTA} fullWidth={isMobile} style={{ whiteSpace: 'normal', maxWidth: '100%' }}>Hablemos de tu situación<ArrowRight size={16} /></Button>
         </div>
       </div>
