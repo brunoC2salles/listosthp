@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { FormularioPage } from '../react-pages/FormularioPage';
+---
+
+<Layout
+  title="Estudiamos tu caso | Tu Hogar Posible"
+  description="Cuéntanos qué necesitas resolver con tu hipoteca y valoramos las alternativas que puedan existir."
+  path="/formulario/"
+>
+  <FormularioPage client:load />
+</Layout>
