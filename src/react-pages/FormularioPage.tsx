@@ -5,11 +5,11 @@ import { Logo } from '../ui/Logo';
 
 export function FormularioPage() {
   return (
-    <div className="thp">
+    <div className="thp" style={{ background: '#fff' }}>
       <header style={{ background: '#fff', padding: '16px 20px', display: 'flex', justifyContent: 'center' }}>
         <a href="/" aria-label="Tu Hogar Posible"><Logo /></a>
       </header>
-      <LeadForm cta="Solicitar valoración" />
+      <LeadForm cta="Solicitar valoración" claro />
       <Footer />
     </div>
   );
