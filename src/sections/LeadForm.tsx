@@ -7,7 +7,7 @@ import { sendLead } from '../lib/leads';
 
 type FormState = {
   nombre: string; email: string; telefono: string;
-  puede_pagar: string; situacion: string; dispuesto_vender: string;
+  puede_pagar: string; situacion: string;
   importe_inicial: string; pagado: string; pendiente: string; meses_retraso: string;
   valor_mercado: string; zona: string; edad: string; ingresos: string;
   website: string;
@@ -15,7 +15,7 @@ type FormState = {
 type Errors = Partial<Record<keyof FormState, string>>;
 
 const EMPTY: FormState = {
-  nombre: '', email: '', telefono: '', puede_pagar: '', situacion: '', dispuesto_vender: '',
+  nombre: '', email: '', telefono: '', puede_pagar: '', situacion: '',
   importe_inicial: '', pagado: '', pendiente: '', meses_retraso: '', valor_mercado: '', zona: '', edad: '', ingresos: '',
   website: '',
 };
@@ -26,12 +26,11 @@ const SITUACIONES = [
   'Todavía pago, pero creo que pronto no podré hacerlo',
   'Otra situación',
 ];
-const SI_NO = ['Sí', 'No'];
-const PREGUNTA_FONDO = '¿Estás dispuesto a que un fondo te pague el capital pendiente de la hipoteca en una compraventa, solvente la situación y te permita seguir viviendo en tu vivienda, mientras le vas pagando a plazos el importe que te ha adelantado para poder recomprar la parte que te han financiado?';
+const PUEDE_PAGAR = ['Sí, puedo pagarla', 'No, tengo dificultades para pagarla'];
 
 const STEPS: { titulo: string; campos: (keyof FormState)[] }[] = [
   { titulo: 'Tus datos de contacto', campos: ['nombre', 'email', 'telefono'] },
-  { titulo: 'Tu situación', campos: ['puede_pagar', 'situacion', 'dispuesto_vender'] },
+  { titulo: 'Tu situación', campos: ['puede_pagar', 'situacion'] },
   { titulo: 'Tu hipoteca', campos: ['importe_inicial', 'pagado', 'pendiente', 'meses_retraso'] },
   { titulo: 'Tu vivienda y tu hogar', campos: ['valor_mercado', 'zona', 'edad', 'ingresos'] },
 ];
@@ -72,7 +71,7 @@ export function LeadForm({ cta, claro = false }: { cta: string; claro?: boolean 
     const err: Errors = {};
     for (const k of campos) {
       const v = form[k].trim();
-      if (!v) err[k] = k === 'puede_pagar' || k === 'situacion' || k === 'dispuesto_vender' ? 'Selecciona una opción' : 'Campo obligatorio';
+      if (!v) err[k] = k === 'puede_pagar' || k === 'situacion' ? 'Selecciona una opción' : 'Campo obligatorio';
     }
     if (campos.includes('nombre') && !form.nombre.trim()) err.nombre = 'Indícanos cómo te llamas';
     if (campos.includes('email') && !/^\S+@\S+\.\S+$/.test(form.email)) err.email = 'Revisa tu correo';
@@ -153,24 +152,23 @@ export function LeadForm({ cta, claro = false }: { cta: string; claro?: boolean 
                 </>)}
 
                 {step === 1 && (<>
-                  <Selector label="¿Puedes pagar tu hipoteca actualmente?" value={form.puede_pagar} onChange={set('puede_pagar')} options={SI_NO} error={errors.puede_pagar} />
+                  <Selector label="¿Puedes pagar tu hipoteca actualmente?" value={form.puede_pagar} onChange={set('puede_pagar')} options={PUEDE_PAGAR} error={errors.puede_pagar} />
                   <Selector label="¿En qué situación te encuentras?" value={form.situacion} onChange={set('situacion')} options={SITUACIONES} error={errors.situacion} />
-                  <Selector label={PREGUNTA_FONDO} long value={form.dispuesto_vender} onChange={set('dispuesto_vender')} options={SI_NO} error={errors.dispuesto_vender} />
                 </>)}
 
                 {step === 2 && (
                   <div style={{ display: 'grid', gridTemplateColumns: twoCols, gap: 18 }}>
                     <Campo label="¿Cuál es el importe inicial de la hipoteca?" prefix="€" value={form.importe_inicial} onChange={set('importe_inicial')} placeholder="150.000" error={errors.importe_inicial} />
-                    <Campo label="¿Cuánto has pagado aproximadamente hasta ahora?" prefix="€" value={form.pagado} onChange={set('pagado')} placeholder="30.000" error={errors.pagado} />
-                    <Campo label="¿Cuánto capital te queda pendiente de pagar?" prefix="€" value={form.pendiente} onChange={set('pendiente')} placeholder="120.000" error={errors.pendiente} />
-                    <Campo label="¿Cuántos meses llevas de retraso?" value={form.meses_retraso} onChange={set('meses_retraso')} placeholder="4" error={errors.meses_retraso} />
+                    <Campo label="¿Cuánto has pagado aproximadamente de la hipoteca hasta ahora?" prefix="€" value={form.pagado} onChange={set('pagado')} placeholder="30.000" error={errors.pagado} />
+                    <Campo label="¿Cuánto capital te queda pendiente de pagar actualmente?" prefix="€" value={form.pendiente} onChange={set('pendiente')} placeholder="120.000" error={errors.pendiente} />
+                    <Campo label="¿Cuántos meses llevas de retraso en el pago de la hipoteca?" value={form.meses_retraso} onChange={set('meses_retraso')} placeholder="4" error={errors.meses_retraso} />
                   </div>
                 )}
 
                 {step === 3 && (<>
                   <Campo label="¿Cuál es el precio estimado de tu vivienda según su valor de mercado actual?" prefix="€" value={form.valor_mercado} onChange={set('valor_mercado')} placeholder="220.000" error={errors.valor_mercado} />
                   <div style={{ display: 'grid', gridTemplateColumns: twoCols, gap: 18 }}>
-                    <Campo label="¿Dónde vives actualmente? (ciudad)" value={form.zona} onChange={set('zona')} placeholder="Barcelona" error={errors.zona} />
+                    <Campo label="¿Dónde vives actualmente?" value={form.zona} onChange={set('zona')} placeholder="Barcelona" error={errors.zona} />
                     <Campo label="¿Qué edad tienes?" value={form.edad} onChange={set('edad')} placeholder="45" error={errors.edad} />
                   </div>
                   <Campo label="¿Cuáles son los ingresos percibidos y comprobables del hogar?" prefix="€" value={form.ingresos} onChange={set('ingresos')} placeholder="2.500 al mes" error={errors.ingresos} />
