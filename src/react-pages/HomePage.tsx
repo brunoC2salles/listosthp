@@ -15,7 +15,7 @@ import { SectionNode } from '../ui/SectionNode';
 import { Button } from '../ui/Button';
 import { InvestorModal } from '../ui/InvestorModal';
 import { FONT_STACK } from '../ui/fontStack';
-import { goToTally } from '../constants';
+import { goToForm } from '../constants';
 
 const HEADLINE = '¿No llegas a pagar tu hipoteca y el banco te ha cerrado las puertas?';
 const NAV_CTA = 'Solicitar estudio';
@@ -27,15 +27,15 @@ export function HomePage() {
   const openInvest = () => setInvestOpen(true);
   return (
     <div className="thp">
-      <TopNav cta={NAV_CTA} onCTA={goToTally} onInvest={openInvest} />
-      <Hero headline={HEADLINE} cta={HERO_CTA} onCTA={goToTally} />
+      <TopNav cta={NAV_CTA} onCTA={goToForm} onInvest={openInvest} />
+      <Hero headline={HEADLINE} cta={HERO_CTA} onCTA={goToForm} />
       <Trajectory />
-      <EmotionalSection onCTA={goToTally} />
+      <EmotionalSection onCTA={goToForm} />
       <Benefits />
       <Method />
       <SpeedBanner />
       <Commitment />
-      <Testimonials cta={HERO_CTA} onCTA={goToTally} />
+      <Testimonials cta={HERO_CTA} onCTA={goToForm} />
       <div style={{ position: 'relative' }}>
         <SectionNode />
         <LeadForm cta={FORM_CTA} />

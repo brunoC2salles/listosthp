@@ -120,7 +120,7 @@ export function LeadForm({ cta, claro = false }: { cta: string; claro?: boolean 
             </p>
             {!claro && avisoJudicial}
           </div>
-          <div style={{ background: t.card, borderRadius: 24, padding: isMobile ? 24 : 40, border: t.cardBorder, position: 'relative' }}>
+          <div id="formulario" style={{ scrollMarginTop: 100, background: t.card, borderRadius: 24, padding: isMobile ? 24 : 40, border: t.cardBorder, position: 'relative' }}>
             {sent ? (
               <div style={{ padding: '32px 8px', textAlign: 'left' }}>
                 <div style={{ width: 56, height: 56, borderRadius: 9999, background: 'rgba(61,139,247,0.16)', color: t.accent, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: 24 }}>
